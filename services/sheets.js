@@ -2,8 +2,9 @@ const { google } = require('googleapis');
 const config = require('../config');
 
 // Cargar credenciales desde el archivo JSON
-const credentials = require('../credentials.json');
-
+const credentials = process.env.GOOGLE_CREDENTIALS 
+  ? JSON.parse(process.env.GOOGLE_CREDENTIALS)
+  : require('../credentials.json');
 // Configurar autenticación
 const auth = new google.auth.GoogleAuth({
   credentials,
